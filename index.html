@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090909">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index,follow">
+<meta name="author" content="VELTRIQ.AGENCY">
+<meta property="og:site_name" content="VELTRIQ.AGENCY">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VELTRIQ.AGENCY — Digital, beyond ordinary">
+<meta name="twitter:description" content="Independent digital studio for digital experiences, intelligent systems and products.">
+<link rel="canonical" href="https://veltriq.agency/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090909'/%3E%3Cpath d='M13 15h10l9 25 9-25h10L36 51H27z' fill='%23ff5b2e'/%3E%3C/svg%3E">
 <meta name="description" content="VELTRIQ.AGENCY — We design and engineer digital experiences, intelligent systems and products for ambitious businesses.">
 <meta property="og:title" content="VELTRIQ.AGENCY — Digital, beyond ordinary">
 <meta property="og:description" content="Independent digital studio. Experience, intelligence and product engineering.">
@@ -88,12 +98,28 @@
 @media(max-width:700px){.project-canvas{opacity:.92}}
 @media(prefers-reduced-motion:reduce){.project-canvas{animation:none}}
 
+
+/* Final portfolio polish: accessibility, focus, and restrained surface details */
+.skip-link{position:fixed;z-index:200;top:12px;left:12px;padding:12px 16px;background:var(--hot);color:#090909;font:600 11px var(--mono);transform:translateY(-160%);transition:transform .2s}
+.skip-link:focus{transform:translateY(0)}
+:where(a,button,input,textarea,select):focus-visible{outline:2px solid var(--hot2);outline-offset:4px}
+::selection{background:var(--hot);color:#090909}
+.header-mid a{position:relative}
+.header-mid a:after{content:"";position:absolute;left:0;right:100%;bottom:-8px;height:1px;background:var(--hot);transition:right .28s var(--ease)}
+.header-mid a:hover:after,.header-mid a:focus-visible:after{right:0}
+.project{transition:border-color .45s var(--ease),transform .6s var(--ease),background .4s}
+.project:hover{border-color:rgba(255,107,69,.58)}
+.project-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+.project-meta,.project-copy{z-index:1}
+.contact-form .btn:focus-visible,.btn:focus-visible{outline-offset:5px}
+@media(max-width:680px){.header-mid{z-index:2}.menu{cursor:pointer}.project-canvas{opacity:.9}}
+@media(hover:none){.pointer{display:none}.service:hover{padding-inline:0}.project:hover{transform:none}}
 </style>
 </head>
 <body>
-<div class="progress" id="progress"></div><div class="pointer" id="pointer"></div>
-<header class="header" id="header"><a class="logo" href="#top" aria-label="VELTRIQ Agency">VELTRIQ<b>.</b>AGENCY</a><nav class="header-mid" id="nav"><a href="#capabilities" data-t="nav1">Capabilities</a><a href="#approach" data-t="nav2">Point of view</a><a href="#work" data-t="nav3">Explorations</a><a href="#method" data-t="nav4">Method</a></nav><div class="header-right"><select class="lang" id="lang" aria-label="Language"><option value="en">EN</option><option value="ru">RU</option><option value="tj">TJ</option></select><a class="header-contact" href="#contact" data-t="navCta">Start a conversation ↗</a><button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button></div></header>
-<main>
+<a class="skip-link" href="#main-content">Skip to content</a><div class="progress" id="progress" aria-hidden="true"></div><div class="pointer" id="pointer" aria-hidden="true"></div>
+<header class="header" id="header"><a class="logo" href="#top" aria-label="VELTRIQ Agency">VELTRIQ<b>.</b>AGENCY</a><nav class="header-mid" id="nav" aria-label="Main navigation"><a href="#capabilities" data-t="nav1">Capabilities</a><a href="#approach" data-t="nav2">Point of view</a><a href="#work" data-t="nav3">Explorations</a><a href="#method" data-t="nav4">Method</a></nav><div class="header-right"><select class="lang" id="lang" aria-label="Language"><option value="en">EN</option><option value="ru">RU</option><option value="tj">TJ</option></select><a class="header-contact" href="#contact" data-t="navCta">Start a conversation ↗</a><button class="menu" id="menu" type="button" aria-label="Open navigation" aria-controls="nav" aria-expanded="false">☰</button></div></header>
+<main id="main-content">
 <section class="hero" id="top"><div class="hero-grid"></div><canvas id="world" aria-label="Interactive 3D liquid metal sculpture"></canvas><div class="hero-content wrap"><div class="eyebrow mono" data-t="eyebrow">Independent digital studio / 2026</div><h1><span data-t="hero1">BEYOND</span><span data-t="hero2">ORDINARY.</span></h1><div class="hero-foot"><p class="hero-lede" data-t="lede">We create digital experiences, intelligent systems and products that move ambitious businesses into what comes next.</p><div class="hero-buttons"><a class="btn" href="#capabilities"><span data-t="explore">Explore what we do</span><span>↗</span></a><a class="btn ghost" href="#contact"><span data-t="start">Start a project</span></a></div></div></div><div class="hero-coordinate mono">GLOBAL / DIGITAL STUDIO</div><div class="hero-bottom-left mono"><span class="accent">01</span> — DIGITAL FRONTIER</div><div class="hero-bottom-right mono">FORM <strong>×</strong> FUNCTION <strong>×</strong> FUTURE</div><div class="scroll-cue mono"><span data-t="scroll">Scroll to explore</span><i></i></div></section>
 <div class="ticker" aria-hidden="true"><div class="ticker-track"><div class="ticker-set"><span>EXPERIENCE ENGINEERING</span><i>✳</i><span>INTELLIGENT SYSTEMS</span><i>✳</i><span>DIGITAL PRODUCTS</span><i>✳</i><span>BRAND WORLDS</span><i>✳</i><span>EXPERIENCE ENGINEERING</span><i>✳</i><span>INTELLIGENT SYSTEMS</span><i>✳</i><span>DIGITAL PRODUCTS</span><i>✳</i><span>BRAND WORLDS</span><i>✳</i></div><div class="ticker-set"><span>EXPERIENCE ENGINEERING</span><i>✳</i><span>INTELLIGENT SYSTEMS</span><i>✳</i><span>DIGITAL PRODUCTS</span><i>✳</i><span>BRAND WORLDS</span><i>✳</i><span>EXPERIENCE ENGINEERING</span><i>✳</i><span>INTELLIGENT SYSTEMS</span><i>✳</i><span>DIGITAL PRODUCTS</span><i>✳</i><span>BRAND WORLDS</span><i>✳</i></div></div></div>
 <section class="scroll-story" id="scroll-story" aria-label="Scroll-driven 3D experience">
@@ -158,7 +184,7 @@ Object.assign(copy.tj,{story1Title:"ЯК АСОС.<br><em>ИМКОНИЯТИ</em
 
 const lang=document.querySelector('#lang');function setLang(v){const d=copy[v]||copy.en;document.documentElement.lang=v;document.querySelectorAll('[data-t]').forEach(n=>{if(d[n.dataset.t]!==undefined)n.innerHTML=d[n.dataset.t]});document.querySelectorAll('[data-ph]').forEach(n=>{if(d[n.dataset.ph])n.placeholder=d[n.dataset.ph]});lang.value=v;try{localStorage.setItem('veltriq-locale',v)}catch{}}let initial='en';try{initial=localStorage.getItem('veltriq-locale')||'en'}catch{}setLang(initial);lang.addEventListener('change',e=>setLang(e.target.value));
 const header=document.querySelector('#header'),progress=document.querySelector('#progress');function scrollState(){header.classList.toggle('scrolled',scrollY>25);const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max?scrollY/max*100:0)+'%'}addEventListener('scroll',scrollState,{passive:true});scrollState();
-const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.textContent=o?'×':'☰';menu.setAttribute('aria-expanded',String(o))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.textContent='☰';menu.setAttribute('aria-expanded','false')}));
+const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.textContent=o?'×':'☰';menu.setAttribute('aria-label',o?'Close navigation':'Open navigation');menu.setAttribute('aria-expanded',String(o))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.textContent='☰';menu.setAttribute('aria-label','Open navigation');menu.setAttribute('aria-expanded','false')}));
 const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));document.querySelector('#year').textContent=new Date().getFullYear();
 document.querySelector('#brief').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);const s=encodeURIComponent('VELTRIQ.AGENCY — Project enquiry'),b=encodeURIComponent('Name: '+f.get('name')+'\nEmail: '+f.get('email')+'\n\nProject brief:\n'+f.get('message'));location.href='mailto:saidalijuraboy@gmail.com?subject='+s+'&body='+b});
 const pointer=document.querySelector('#pointer');if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){addEventListener('pointermove',e=>{pointer.style.left=e.clientX+'px';pointer.style.top=e.clientY+'px';pointer.classList.add('show')},{passive:true});document.querySelectorAll('a,button').forEach(el=>{el.addEventListener('pointerenter',()=>pointer.classList.add('big'));el.addEventListener('pointerleave',()=>pointer.classList.remove('big'))})}
@@ -204,7 +230,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const small=
 function makeScene(canvas,mode='hero'){
 let renderer,scene,camera,root,orb,inner,ring1,ring2,particles,raf=0,active=true,scrollProgress=0;const clock=new THREE.Clock();
 try{
-const renderDpr=Math.min(window.devicePixelRatio||1,small?2:2.5);renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance',precision:'highp',stencil:false,depth:true});renderer.setPixelRatio(renderDpr);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+const renderDpr=Math.min(window.devicePixelRatio||1,small?2:2.5);renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance',precision:'highp',stencil:false,depth:true});renderer.setPixelRatio(Math.min(renderDpr,small?1.65:2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
 const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;renderer.setSize(w,h,false);
 scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(34,w/h,.1,80);camera.position.set(0,0,mode==='hero'?8.6:7.2);
 scene.add(new THREE.AmbientLight(0xffffff,.42));const warm=new THREE.PointLight(0xff7549,110,22);warm.position.set(3,3,4);scene.add(warm);const cool=new THREE.PointLight(0x9daab4,75,20);cool.position.set(-4,1,-3);scene.add(cool);const white=new THREE.PointLight(0xffe5d4,45,14);white.position.set(-1,5,3);scene.add(white);
@@ -336,7 +362,7 @@ function createProjectSculpture(canvas,index){
  try{
   const compact=matchMedia('(max-width:680px)').matches;
   renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,compact?1.5:2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,compact?1.2:1.6));
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure=1.22;
@@ -403,7 +429,7 @@ function createProjectSculpture(canvas,index){
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)draw();else renderer.render(scene,camera);
   visibility=new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active&&!matchMedia('(prefers-reduced-motion: reduce)').matches){cancelAnimationFrame(raf);draw()}else cancelAnimationFrame(raf)});
   visibility.observe(canvas);
-  return ()=>{cancelAnimationFrame(raf);resizeObserver.disconnect();visibility.disconnect();renderer.dispose();scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.dispose())}})};
+  return ()=>{cancelAnimationFrame(raf);resizeObserver.disconnect();visibility.disconnect();const environment=scene.environment;scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.dispose())}});if(environment)environment.dispose();renderer.dispose()};
  }catch(error){console.warn('Project sculpture could not initialize',error);return null}
 }
 const sculptureCleanups=[...document.querySelectorAll('.project-canvas')].map((canvas,i)=>createProjectSculpture(canvas,i)).filter(Boolean);
@@ -417,6 +443,6 @@ const panels=gsap.utils.toArray('.story-panel');
 panels.forEach((panel,index)=>{if(index===0)return;gsap.fromTo(panel,{autoAlpha:0,y:28},{autoAlpha:1,y:0,duration:.18,ease:'power2.out',scrollTrigger:{trigger:'#scroll-story',start:()=>`${(index/4)*100}% top`,end:()=>`${((index+.22)/4)*100}% top`,scrub:true}});});
 panels.slice(0,-1).forEach((panel,index)=>gsap.to(panel,{autoAlpha:0,y:-22,ease:'power2.in',scrollTrigger:{trigger:'#scroll-story',start:()=>`${((index+.78)/4)*100}% top`,end:()=>`${((index+1)/4)*100}% top`,scrub:true}}));
 }
-addEventListener('pagehide',()=>cleanups.forEach(fn=>fn()));
+addEventListener('pagehide',()=>{cleanups.forEach(fn=>fn());sculptureCleanups.forEach(fn=>fn())},{once:true});
 </script>
 </body></html>
