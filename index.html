@@ -55,6 +55,28 @@
  .story-bottom{bottom:20px;font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){.scroll-story{height:auto}.story-stage{position:relative;height:80svh}.story-panel{display:none}.story-panel--1{display:block;opacity:1;visibility:visible}.story-panel--1 h2{font-size:clamp(42px,10vw,72px)}}
+
+/* Project visuals: continuous motion + clear dimensional hierarchy */
+.project{--scroll-shift:0px;--pointer-x:0px;--pointer-y:0px}
+.project-scene{transform:translate3d(var(--pointer-x),calc(var(--scroll-shift) + var(--pointer-y)),0);transition:transform .18s ease-out;will-change:transform}
+.project-scene:before,.project-scene:after{will-change:transform}
+.project:nth-child(1) .project-scene:before{animation:experienceOrbit 10s ease-in-out infinite}
+.project:nth-child(1) .project-scene:after{animation:experienceCounter 13s ease-in-out infinite}
+.project:nth-child(2) .project-scene:before{animation:neuralPulse 6s ease-in-out infinite}
+.project:nth-child(2) .project-scene:after{animation:neuralCore 4s ease-in-out infinite}
+.project:nth-child(3) .project-scene:before{animation:productFloat 8s ease-in-out infinite}
+.project:nth-child(3) .project-scene:after{animation:productScreen 8s ease-in-out infinite}
+@keyframes experienceOrbit{0%,100%{transform:rotateX(62deg) rotateZ(-28deg) translateY(0) scale(1)}50%{transform:rotateX(48deg) rotateZ(8deg) translateY(-22px) scale(1.06)}}
+@keyframes experienceCounter{0%,100%{transform:rotateX(68deg) rotateY(24deg) rotateZ(34deg) translateY(0)}50%{transform:rotateX(54deg) rotateY(38deg) rotateZ(68deg) translateY(18px)}}
+@keyframes neuralPulse{0%,100%{transform:rotateX(64deg) rotateZ(-24deg) scale(.94);filter:brightness(.85)}50%{transform:rotateX(53deg) rotateZ(5deg) scale(1.08);filter:brightness(1.35)}}
+@keyframes neuralCore{0%,100%{transform:translateZ(55px) scale(.92);filter:brightness(.9)}50%{transform:translateZ(110px) scale(1.12);filter:brightness(1.4)}}
+@keyframes productFloat{0%,100%{transform:rotateY(-25deg) rotateX(12deg) rotateZ(-8deg) translateY(0)}50%{transform:rotateY(-12deg) rotateX(5deg) rotateZ(-3deg) translateY(-18px)}}
+@keyframes productScreen{0%,100%{transform:rotateY(-25deg) rotateX(12deg) rotateZ(-8deg) translateZ(35px) translateY(0)}50%{transform:rotateY(-12deg) rotateX(5deg) rotateZ(-3deg) translateZ(58px) translateY(-12px)}}
+.project:nth-child(1) .project-scene{background:radial-gradient(ellipse at 70% 42%,#63301d 0%,#21140f 40%,#090b0f 78%),linear-gradient(135deg,#141a20,#090b0f)}
+.project:nth-child(2) .project-scene{background:radial-gradient(ellipse at 66% 46%,#17665c 0%,#102526 42%,#080d10 80%)}
+.project:nth-child(3) .project-scene{background:radial-gradient(ellipse at 73% 48%,#5b2a1b 0%,#1d1715 46%,#090b0f 80%)}
+@media(prefers-reduced-motion:reduce){.project-scene,.project-scene:before,.project-scene:after{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -129,6 +151,39 @@ const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');me
 const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));document.querySelector('#year').textContent=new Date().getFullYear();
 document.querySelector('#brief').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);const s=encodeURIComponent('VELTRIQ.AGENCY — Project enquiry'),b=encodeURIComponent('Name: '+f.get('name')+'\nEmail: '+f.get('email')+'\n\nProject brief:\n'+f.get('message'));location.href='mailto:saidalijuraboy@gmail.com?subject='+s+'&body='+b});
 const pointer=document.querySelector('#pointer');if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){addEventListener('pointermove',e=>{pointer.style.left=e.clientX+'px';pointer.style.top=e.clientY+'px';pointer.classList.add('show')},{passive:true});document.querySelectorAll('a,button').forEach(el=>{el.addEventListener('pointerenter',()=>pointer.classList.add('big'));el.addEventListener('pointerleave',()=>pointer.classList.remove('big'))})}
+
+const projectCards=[...document.querySelectorAll('.project')];
+if(projectCards.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ let projectTick=0;
+ const updateProjectMotion=()=>{
+  projectTick=0;
+  const vh=innerHeight||1;
+  projectCards.forEach(card=>{
+   const r=card.getBoundingClientRect();
+   const center=(r.top+r.height*.5-vh*.5)/vh;
+   card.style.setProperty('--scroll-shift',(center*-18).toFixed(1)+'px');
+  });
+ };
+ const requestProjectMotion=()=>{if(!projectTick)projectTick=requestAnimationFrame(updateProjectMotion)};
+ addEventListener('scroll',requestProjectMotion,{passive:true});
+ addEventListener('resize',requestProjectMotion,{passive:true});
+ projectCards.forEach(card=>{
+  card.addEventListener('pointermove',e=>{
+   if(e.pointerType==='touch')return;
+   const r=card.getBoundingClientRect();
+   const x=(e.clientX-r.left)/r.width-.5;
+   const y=(e.clientY-r.top)/r.height-.5;
+   card.style.setProperty('--pointer-x',(x*13).toFixed(1)+'px');
+   card.style.setProperty('--pointer-y',(y*13).toFixed(1)+'px');
+  });
+  card.addEventListener('pointerleave',()=>{
+   card.style.setProperty('--pointer-x','0px');
+   card.style.setProperty('--pointer-y','0px');
+  });
+ });
+ updateProjectMotion();
+}
+
 </script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
