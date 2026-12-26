@@ -172,6 +172,46 @@ const innerGeo=makeRibbon(pathB,.29,300,18,.1),innerMat=new THREE.MeshPhysicalMa
 const ringGeo1=makeRibbon(pathC,.16,300,16,.065),ringMat1=new THREE.MeshPhysicalMaterial({color:0xf5c8ad,metalness:.98,roughness:.12,clearcoat:1,envMapIntensity:3,side:THREE.DoubleSide});ribbonMaterials.push(ringMat1);ring1=new THREE.Mesh(ringGeo1,ringMat1);ring1.rotation.set(1.18,.15,.45);root.add(ring1);
 const ringGeo2=makeRibbon(pathD,.095,280,14,.055),ringMat2=new THREE.MeshPhysicalMaterial({color:0xff8158,metalness:.96,roughness:.11,clearcoat:1,envMapIntensity:3,emissive:0x421308,emissiveIntensity:.14,side:THREE.DoubleSide});ribbonMaterials.push(ringMat2);ring2=new THREE.Mesh(ringGeo2,ringMat2);ring2.rotation.set(.5,1.1,-.42);root.add(ring2);
 const haloGeo=makeRibbon(t=>new THREE.Vector3(1.72*Math.cos(t),.22*Math.sin(2*t+.8),1.18*Math.sin(t)),.018,260,8,.01),halo=new THREE.Mesh(haloGeo,new THREE.MeshBasicMaterial({color:0xff986e,transparent:true,opacity:.68,side:THREE.DoubleSide}));root.add(halo);
+const extraGeometries=[],extraMaterials=[];
+const architecture=new THREE.Group(),intelligence=new THREE.Group(),product=new THREE.Group();
+root.add(architecture,intelligence,product);
+function trackedMaterial(m){extraMaterials.push(m);return m}
+function trackedGeometry(g){extraGeometries.push(g);return g}
+function addLine(group,points,color=0xff8059,opacity=.8){
+ const g=trackedGeometry(new THREE.BufferGeometry().setFromPoints(points));
+ const m=trackedMaterial(new THREE.LineBasicMaterial({color,transparent:true,opacity,depthWrite:false}));
+ const line=new THREE.Line(g,m);group.add(line);return line;
+}
+function setGroupOpacity(group,value){
+ group.traverse(o=>{if(o.material){const list=Array.isArray(o.material)?o.material:[o.material];list.forEach(m=>{m.transparent=true;m.opacity=value})}});
+}
+const archMat=trackedMaterial(new THREE.MeshPhysicalMaterial({color:0xcbd3d8,metalness:.9,roughness:.2,transparent:true,opacity:0,wireframe:true}));
+const archCore=trackedMaterial(new THREE.MeshPhysicalMaterial({color:0xff784e,metalness:.85,roughness:.22,transparent:true,opacity:0,emissive:0x5b1809,emissiveIntensity:.35}));
+const archShapes=[
+ new THREE.BoxGeometry(2.55,2.25,1.65,3,3,3),
+ new THREE.TorusGeometry(1.22,.018,8,100),
+ new THREE.BoxGeometry(1.72,1.42,1.18,2,2,2)
+];
+archShapes.forEach((g,i)=>{trackedGeometry(g);const m=i===1?trackedMaterial(new THREE.MeshBasicMaterial({color:0xff9a70,transparent:true,opacity:0})):archMat;const mesh=new THREE.Mesh(g,m);if(i===1)mesh.rotation.set(.7,.3,.2);if(i===2)mesh.position.set(.18,-.08,.12);architecture.add(mesh)});
+for(let i=0;i<5;i++){const x=-1+i*.5;addLine(architecture,[new THREE.Vector3(x,-1.15,-.82),new THREE.Vector3(x,1.15,-.82)],0xff8a61,.55);addLine(architecture,[new THREE.Vector3(-1.25,-1.12,-.82+i*.4),new THREE.Vector3(1.25,-1.12,-.82+i*.4)],0xb6c1c9,.35)}
+const nodePositions=[];
+for(let i=0;i<15;i++){const t=i/15*Math.PI*2;nodePositions.push(new THREE.Vector3(Math.cos(t)*(1.05+(i%3)*.18),Math.sin(t*1.7)*.85,Math.sin(t)*(1.05+(i%4)*.12)))}
+const nodeGeo=trackedGeometry(new THREE.IcosahedronGeometry(.085,2));
+const nodeMat=trackedMaterial(new THREE.MeshPhysicalMaterial({color:0xff875d,metalness:.65,roughness:.16,emissive:0x9b2e12,emissiveIntensity:.65,transparent:true,opacity:0}));
+nodePositions.forEach((p,i)=>{const n=new THREE.Mesh(nodeGeo,nodeMat);n.position.copy(p);n.scale.setScalar(i%4===0?1.55:1);intelligence.add(n)});
+for(let i=0;i<nodePositions.length;i++){addLine(intelligence,[nodePositions[i],nodePositions[(i+1)%nodePositions.length]],0xff855e,.8);if(i%2===0)addLine(intelligence,[nodePositions[i],nodePositions[(i+5)%nodePositions.length]],0xa8b5c0,.45)}
+const coreNode=new THREE.Mesh(trackedGeometry(new THREE.IcosahedronGeometry(.34,3)),trackedMaterial(new THREE.MeshPhysicalMaterial({color:0xffa078,metalness:.75,roughness:.12,emissive:0xff431a,emissiveIntensity:.8,transparent:true,opacity:0})));
+intelligence.add(coreNode);
+const screenMat=trackedMaterial(new THREE.MeshPhysicalMaterial({color:0x171e25,metalness:.72,roughness:.2,transparent:true,opacity:0,clearcoat:1}));
+const screenEdge=trackedMaterial(new THREE.MeshBasicMaterial({color:0xff8b61,transparent:true,opacity:0}));
+for(let i=0;i<3;i++){
+ const panel=new THREE.Group(),w=i===0?1.28:.82,h=i===0?.88:1.35;
+ const body=new THREE.Mesh(trackedGeometry(new THREE.BoxGeometry(w,h,.055)),screenMat);panel.add(body);
+ const frame=new THREE.LineSegments(trackedGeometry(new THREE.EdgesGeometry(body.geometry)),screenEdge);frame.position.copy(body.position);panel.add(frame);
+ const barMat=trackedMaterial(new THREE.MeshBasicMaterial({color:i===1?0xff865c:0xb7c5cf,transparent:true,opacity:0}));
+ for(let j=0;j<4;j++){const bar=new THREE.Mesh(trackedGeometry(new THREE.BoxGeometry(w*.62,.025,.012)),barMat);bar.position.set(-w*.06,h*.27-j*.13,.04);panel.add(bar)}
+ panel.position.set((i-1)*1.02,(i===1?-.05:.08),i===0?.25:-.12);panel.rotation.y=(i-1)*-.22;product.add(panel);
+}
 const shardGeo=new THREE.IcosahedronGeometry(.075,2);for(let i=0;i<8;i++){const shard=new THREE.Mesh(shardGeo,new THREE.MeshPhysicalMaterial({color:i%2?0xff7048:0xe8e1d7,metalness:.94,roughness:.12,envMapIntensity:2.5}));const a=i/8*Math.PI*2;shard.position.set(Math.cos(a)*(2.1+(i%3)*.2),Math.sin(a*1.3)*1.5,Math.sin(a)*(1.5+(i%2)*.3));shard.scale.set(1.1,.72,1.35);root.add(shard)}
 const count=small?260:620,arr=new Float32Array(count*3);for(let i=0;i<count;i++){const r=2.8+Math.random()*4.2,a=Math.random()*Math.PI*2,b=Math.acos(2*Math.random()-1);arr[i*3]=r*Math.sin(b)*Math.cos(a);arr[i*3+1]=r*Math.cos(b);arr[i*3+2]=r*Math.sin(b)*Math.sin(a)}const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(arr,3));particles=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffa17e,size:small?.021:.016,transparent:true,opacity:.56,depthWrite:false}));scene.add(particles);
 root.scale.setScalar(mode==='hero'?(small?.82:1.1):mode==='story'?.9:.9);root.position.set(mode==='hero'?(small?.05:1.05):0,0,0);
@@ -180,22 +220,34 @@ function resize(){if(!renderer)return;const ww=canvas.clientWidth||innerWidth,hh
 function draw(){raf=requestAnimationFrame(draw);if(!active)return;const t=clock.getElapsedTime();mx+=(tx-mx)*.035;my+=(ty-my)*.035;
 if(mode==='story'){
 const p=scrollProgress;
-root.position.x=Math.sin(p*Math.PI*2.15)*1.22;
-root.position.y=Math.sin(p*Math.PI*4)*.24;
-root.rotation.y=p*Math.PI*2.7+Math.sin(t*.12)*.035;
-root.rotation.x=Math.sin(p*Math.PI*2)*.42;
-root.rotation.z=p*Math.PI*1.1;
-const pulse=1+.12*Math.sin(p*Math.PI*4);
-root.scale.setScalar((.86+.12*Math.sin(p*Math.PI*2))*pulse);
-orb.scale.set(1+.25*Math.sin(p*Math.PI*4),1-.22*Math.sin(p*Math.PI*4),1+.16*Math.sin(p*Math.PI*4));
-inner.scale.set(1+.35*Math.sin(p*Math.PI*4),.92-.2*Math.sin(p*Math.PI*4),1+.2*Math.sin(p*Math.PI*4));
-ring1.rotation.set(1.18+p*1.4,.15+p*2,.45+p*2.2);
-ring2.rotation.set(.5+p*2,1.1+p*2.6,-.42-p*1.8);
-camera.position.x=Math.sin(p*Math.PI*2)*.48;
-camera.position.y=Math.cos(p*Math.PI*2)*.25;
-camera.position.z=8.3-.9*Math.sin(p*Math.PI*2);
-particles.rotation.y=-p*Math.PI*.8;
-particles.rotation.x=p*.35;
+const smooth=(a,b,x)=>{const v=Math.max(0,Math.min(1,(x-a)/(b-a)));return v*v*(3-2*v)};
+const arch=smooth(.17,.42,p)*(1-smooth(.47,.57,p));
+const ai=smooth(.43,.67,p)*(1-smooth(.72,.82,p));
+const app=smooth(.69,.94,p);
+const core=1-smooth(.18,.46,p)*.82;
+root.position.x=Math.sin(p*Math.PI*2.15)*.82;
+root.position.y=Math.sin(p*Math.PI*4)*.2;
+root.rotation.y=p*Math.PI*3.4+Math.sin(t*.12)*.035;
+root.rotation.x=Math.sin(p*Math.PI*2)*.52;
+root.rotation.z=p*Math.PI*1.35;
+const pulse=1+.09*Math.sin(p*Math.PI*4);
+root.scale.setScalar((.9+.12*Math.sin(p*Math.PI*2))*pulse);
+orb.scale.set(1+.28*Math.sin(p*Math.PI*4),1-.24*Math.sin(p*Math.PI*4),1+.18*Math.sin(p*Math.PI*4));
+inner.scale.set(1+.38*Math.sin(p*Math.PI*4),.92-.22*Math.sin(p*Math.PI*4),1+.22*Math.sin(p*Math.PI*4));
+ring1.rotation.set(1.18+p*1.7,.15+p*2.6,.45+p*2.8);
+ring2.rotation.set(.5+p*2.5,1.1+p*3.1,-.42-p*2.2);
+setGroupOpacity(architecture,arch);
+architecture.scale.setScalar(.72+arch*.42);architecture.rotation.set(.2+p*.65,.25+p*1.2,.1-p*.3);architecture.position.set(.45*arch,-.12*arch,-.15);
+setGroupOpacity(intelligence,ai);
+intelligence.scale.setScalar(.55+ai*.58);intelligence.rotation.set(p*1.1,p*2.8,p*.55);intelligence.position.set(-.35*ai,.05*ai,.1);
+setGroupOpacity(product,app);
+product.scale.setScalar(.6+app*.48);product.rotation.set(.08+app*.16,-.25+app*.55,.03);product.position.set(.35*app,-.04*app,.2);
+camera.position.x=Math.sin(p*Math.PI*2.15)*.78;
+camera.position.y=Math.cos(p*Math.PI*2)*.36;
+camera.position.z=8.4-1.45*Math.sin(p*Math.PI);
+camera.lookAt(Math.sin(p*Math.PI*2)*.12,0,0);
+particles.rotation.y=-p*Math.PI*1.05;
+particles.rotation.x=p*.48;
 }else{
 root.rotation.y=mx*.65+Math.sin(t*.15)*.1;
 root.rotation.x=my*.4+Math.sin(t*.2)*.07;
@@ -205,7 +257,7 @@ if(mode==='hero'){root.position.x=(small?.05:1.05)+mx*.25;camera.position.x+=(mx
 camera.lookAt(0,0,0);renderer.render(scene,camera)}
 if(!reduce)draw();else renderer.render(scene,camera);
 const vis=new IntersectionObserver(es=>{es.forEach(e=>{active=e.isIntersecting;if(active&&!reduce){cancelAnimationFrame(raf);draw()}else cancelAnimationFrame(raf)})});vis.observe(canvas);
-const cleanup=()=>{cancelAnimationFrame(raf);ro.disconnect();vis.disconnect();if(mode==='hero')removeEventListener('pointermove',move);renderer.dispose();ribbonGeometries.forEach(g=>g.dispose());ribbonMaterials.forEach(m=>m.dispose());pg.dispose();env.dispose()};cleanup.setProgress=p=>{scrollProgress=Math.max(0,Math.min(1,p))};return cleanup
+const cleanup=()=>{cancelAnimationFrame(raf);ro.disconnect();vis.disconnect();if(mode==='hero')removeEventListener('pointermove',move);renderer.dispose();ribbonGeometries.forEach(g=>g.dispose());ribbonMaterials.forEach(m=>m.dispose());extraGeometries.forEach(g=>g.dispose());extraMaterials.forEach(m=>m.dispose());pg.dispose();env.dispose()};cleanup.setProgress=p=>{scrollProgress=Math.max(0,Math.min(1,p))};return cleanup
 }catch(err){console.warn('3D scene fallback active',err)}
 }
 const cleanups=[];const mainCanvas=document.querySelector('#world');const storyCanvas=document.querySelector('#orbit-art');const a=makeScene(mainCanvas,'hero');const b=makeScene(storyCanvas,'story');if(a)cleanups.push(a);if(b)cleanups.push(b);
