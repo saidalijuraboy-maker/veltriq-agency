@@ -173,6 +173,7 @@ const ringGeo1=makeRibbon(pathC,.16,300,16,.065),ringMat1=new THREE.MeshPhysical
 const ringGeo2=makeRibbon(pathD,.095,280,14,.055),ringMat2=new THREE.MeshPhysicalMaterial({color:0xff8158,metalness:.96,roughness:.11,clearcoat:1,envMapIntensity:3,emissive:0x421308,emissiveIntensity:.14,side:THREE.DoubleSide});ribbonMaterials.push(ringMat2);ring2=new THREE.Mesh(ringGeo2,ringMat2);ring2.rotation.set(.5,1.1,-.42);root.add(ring2);
 const haloGeo=makeRibbon(t=>new THREE.Vector3(1.72*Math.cos(t),.22*Math.sin(2*t+.8),1.18*Math.sin(t)),.018,260,8,.01),halo=new THREE.Mesh(haloGeo,new THREE.MeshBasicMaterial({color:0xff986e,transparent:true,opacity:.68,side:THREE.DoubleSide}));root.add(halo);
 const extraGeometries=[],extraMaterials=[];
+ribbonMaterials.forEach(m=>{m.transparent=true});
 const architecture=new THREE.Group(),intelligence=new THREE.Group(),product=new THREE.Group();
 root.add(architecture,intelligence,product);
 function trackedMaterial(m){extraMaterials.push(m);return m}
@@ -225,6 +226,7 @@ const arch=smooth(.17,.42,p)*(1-smooth(.47,.57,p));
 const ai=smooth(.43,.67,p)*(1-smooth(.72,.82,p));
 const app=smooth(.69,.94,p);
 const core=1-smooth(.18,.46,p)*.82;
+ribbonMaterials.forEach(m=>{m.opacity=Math.max(.16,core)});
 root.position.x=Math.sin(p*Math.PI*2.15)*.82;
 root.position.y=Math.sin(p*Math.PI*4)*.2;
 root.rotation.y=p*Math.PI*3.4+Math.sin(t*.12)*.035;
@@ -254,7 +256,7 @@ root.rotation.x=my*.4+Math.sin(t*.2)*.07;
 orb.rotation.z=Math.sin(t*.18)*.1;ring1.rotation.z=t*.075;ring2.rotation.y=t*.045;halo.rotation.x=1.6+Math.sin(t*.12)*.1;particles.rotation.y=-t*.012;particles.rotation.x=Math.sin(t*.08)*.05;
 if(mode==='hero'){root.position.x=(small?.05:1.05)+mx*.25;camera.position.x+=(mx*.32-camera.position.x)*.025;camera.position.y+=(-my*.2-camera.position.y)*.025}else{root.rotation.y+=.12}
 }
-camera.lookAt(0,0,0);renderer.render(scene,camera)}
+if(mode!=='story')camera.lookAt(0,0,0);renderer.render(scene,camera)}
 if(!reduce)draw();else renderer.render(scene,camera);
 const vis=new IntersectionObserver(es=>{es.forEach(e=>{active=e.isIntersecting;if(active&&!reduce){cancelAnimationFrame(raf);draw()}else cancelAnimationFrame(raf)})});vis.observe(canvas);
 const cleanup=()=>{cancelAnimationFrame(raf);ro.disconnect();vis.disconnect();if(mode==='hero')removeEventListener('pointermove',move);renderer.dispose();ribbonGeometries.forEach(g=>g.dispose());ribbonMaterials.forEach(m=>m.dispose());extraGeometries.forEach(g=>g.dispose());extraMaterials.forEach(m=>m.dispose());pg.dispose();env.dispose()};cleanup.setProgress=p=>{scrollProgress=Math.max(0,Math.min(1,p))};return cleanup
