@@ -77,6 +77,17 @@
 .project:nth-child(3) .project-scene{background:radial-gradient(ellipse at 73% 48%,#5b2a1b 0%,#1d1715 46%,#090b0f 80%)}
 @media(prefers-reduced-motion:reduce){.project-scene,.project-scene:before,.project-scene:after{animation:none!important;transition:none!important}}
 
+
+/* Replace decorative CSS shapes with dedicated Three.js sculpture canvases */
+.project-scene{background:radial-gradient(ellipse at 52% 43%,#28211d 0%,#111317 48%,#090b0f 82%);transform:none!important;perspective:none}
+.project-scene:before,.project-scene:after{display:none!important;content:none!important}
+.project-canvas{display:block;width:100%;height:100%;position:absolute;inset:0;outline:0}
+.project:nth-child(1) .project-scene{background:radial-gradient(ellipse at 58% 42%,#463024 0%,#1a1716 42%,#090b0f 82%)}
+.project:nth-child(2) .project-scene{background:radial-gradient(ellipse at 56% 44%,#153d3a 0%,#111a1c 45%,#080d10 82%)}
+.project:nth-child(3) .project-scene{background:radial-gradient(ellipse at 58% 42%,#3c2925 0%,#171719 45%,#090b0f 82%)}
+@media(max-width:700px){.project-canvas{opacity:.92}}
+@media(prefers-reduced-motion:reduce){.project-canvas{animation:none}}
+
 </style>
 </head>
 <body>
@@ -121,9 +132,9 @@
 </div></section>
 <section class="section interlude"><div class="interlude-frame reveal"><div class="interlude-art" aria-hidden="true"><div class="interlude-art-mark mono">FORM / FUNCTION / FUTURE</div></div><div class="interlude-copy"><div class="kicker mono" data-t="beliefKicker">02 / The principle</div><h2 data-t="beliefTitle">MAKE IT<br><em>MATTER.</em></h2><p data-t="beliefText">The best technology is not the loudest. It is the thing that makes a difficult task feel natural, a bold idea feel possible and a business feel ready for its next chapter.</p><div class="beliefs"><div class="belief"><b data-t="b1">Clarity over clutter</b><span data-t="b1d">Make the important thing unmistakable.</span></div><div class="belief"><b data-t="b2">Craft with intent</b><span data-t="b2d">Details earn their place through purpose.</span></div><div class="belief"><b data-t="b3">Built to adapt</b><span data-t="b3d">Technology should make tomorrow easier.</span></div><div class="belief"><b data-t="b4">One connected vision</b><span data-t="b4d">Strategy, experience and engineering aligned.</span></div></div></div></div></section>
 <section class="section" id="work"><div class="work-head reveal"><div><div class="kicker mono" data-t="workKicker">03 / Creative territories</div><h2 class="big-title" data-t="workTitle">IDEAS INTO<br><em>NEW WORLDS.</em></h2></div><p class="intro" data-t="workIntro">A glimpse into the visual territories we explore. These are conceptual directions, not claims of completed client work.</p></div><div class="work-grid">
-<article class="project reveal"><div class="project-scene"></div><div class="project-meta mono"><span>01 — EXPERIENCE</span><span>01 / 03</span></div><div class="project-copy"><h3 data-t="p1">Presence, reimagined.</h3><p data-t="p1d">Immersive digital environments with a distinct identity.</p><span class="concept-tag mono" data-t="concept">Creative direction / Concept</span></div></article>
-<article class="project reveal"><div class="project-scene"></div><div class="project-meta mono"><span>02 — INTELLIGENCE</span><span>02 / 03</span></div><div class="project-copy"><h3 data-t="p2">Complexity, made clear.</h3><p data-t="p2d">Human-centred interfaces for intelligent operations.</p><span class="concept-tag mono" data-t="concept">Creative direction / Concept</span></div></article>
-<article class="project reveal"><div class="project-scene"></div><div class="project-meta mono"><span>03 — PRODUCT</span><span>03 / 03</span></div><div class="project-copy"><h3 data-t="p3">Designed to become essential.</h3><p data-t="p3d">Digital products where utility and desire meet.</p><span class="concept-tag mono" data-t="concept">Creative direction / Concept</span></div></article>
+<article class="project reveal"><div class="project-scene"><canvas class="project-canvas" aria-hidden="true"></canvas></div><div class="project-meta mono"><span>01 — EXPERIENCE</span><span>01 / 03</span></div><div class="project-copy"><h3 data-t="p1">Presence, reimagined.</h3><p data-t="p1d">Immersive digital environments with a distinct identity.</p><span class="concept-tag mono" data-t="concept">Creative direction / Concept</span></div></article>
+<article class="project reveal"><div class="project-scene"><canvas class="project-canvas" aria-hidden="true"></canvas></div><div class="project-meta mono"><span>02 — INTELLIGENCE</span><span>02 / 03</span></div><div class="project-copy"><h3 data-t="p2">Complexity, made clear.</h3><p data-t="p2d">Human-centred interfaces for intelligent operations.</p><span class="concept-tag mono" data-t="concept">Creative direction / Concept</span></div></article>
+<article class="project reveal"><div class="project-scene"><canvas class="project-canvas" aria-hidden="true"></canvas></div><div class="project-meta mono"><span>03 — PRODUCT</span><span>03 / 03</span></div><div class="project-copy"><h3 data-t="p3">Designed to become essential.</h3><p data-t="p3d">Digital products where utility and desire meet.</p><span class="concept-tag mono" data-t="concept">Creative direction / Concept</span></div></article>
 </div><p class="disclaimer mono" data-t="disclaimer">Concept imagery for creative direction. No client work, performance metrics or endorsements are implied.</p></section>
 <section class="section process" id="method"><div class="process-head reveal"><div><div class="kicker mono" data-t="processKicker">04 / How we work</div><h2 class="big-title" data-t="processTitle">FROM AMBITION<br>TO <em>ADVANTAGE.</em></h2></div><p class="intro" data-t="processIntro">A focused process that gives complex ideas a clear route to reality.</p></div><div class="process-grid">
 <div class="step reveal"><small>01 — DISCOVER</small><h3 data-t="step1">Listen deeply.</h3><p data-t="step1d">Understand the business, the audience and the real problem worth solving.</p></div>
@@ -317,6 +328,86 @@ const vis=new IntersectionObserver(es=>{es.forEach(e=>{active=e.isIntersecting;i
 const cleanup=()=>{cancelAnimationFrame(raf);ro.disconnect();vis.disconnect();if(mode==='hero')removeEventListener('pointermove',move);renderer.dispose();ribbonGeometries.forEach(g=>g.dispose());ribbonMaterials.forEach(m=>m.dispose());extraGeometries.forEach(g=>g.dispose());extraMaterials.forEach(m=>m.dispose());pg.dispose();env.dispose()};cleanup.setProgress=p=>{scrollProgress=Math.max(0,Math.min(1,p))};return cleanup
 }catch(err){console.warn('3D scene fallback active',err)}
 }
+
+function createProjectSculpture(canvas,index){
+ if(!canvas)return null;
+ let renderer,scene,camera,group,raf=0,active=true,resizeObserver,visibility;
+ const clock=new THREE.Clock();
+ try{
+  const compact=matchMedia('(max-width:680px)').matches;
+  renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,compact?1.5:2));
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.22;
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(34,1,.1,40);
+  camera.position.set(0,0,7.4);
+  scene.add(new THREE.AmbientLight(0xffffff,.7));
+  const key=new THREE.PointLight(index===1?0x75e4ce:0xffa078,85,18);key.position.set(3,3,4);scene.add(key);
+  const rim=new THREE.PointLight(0xe4edf4,100,18);rim.position.set(-4,1,-3);scene.add(rim);
+  const warm=new THREE.PointLight(0xff6338,55,15);warm.position.set(0,-3,3);scene.add(warm);
+  const envScene=new THREE.Scene();
+  const envBox=new THREE.Mesh(new THREE.BoxGeometry(18,18,18),new THREE.MeshBasicMaterial({color:0x29201d,side:THREE.BackSide}));
+  envScene.add(envBox);
+  for(let i=0;i<6;i++){
+   const panel=new THREE.Mesh(new THREE.PlaneGeometry(i%2?4:2, i%2?.7:3),new THREE.MeshBasicMaterial({color:[0xffd8c4,0x8eaaa9,0x687581][i%3]}));
+   const a=i*Math.PI/3;panel.position.set(Math.cos(a)*6,Math.sin(i*1.8)*2,Math.sin(a)*6);panel.lookAt(0,0,0);envScene.add(panel);
+  }
+  const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(envScene,.04).texture;pmrem.dispose();
+  group=new THREE.Group();scene.add(group);
+  const chrome=new THREE.MeshPhysicalMaterial({color:0xdde4e8,metalness:1,roughness:.12,clearcoat:1,clearcoatRoughness:.035,envMapIntensity:2.1});
+  const copper=new THREE.MeshPhysicalMaterial({color:0xff7048,metalness:.94,roughness:.16,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:2,emissive:0x401006,emissiveIntensity:.12});
+  const glass=new THREE.MeshPhysicalMaterial({color:0x8edbd0,metalness:.32,roughness:.09,transmission:.22,thickness:.8,ior:1.42,clearcoat:1,transparent:true,opacity:.88,envMapIntensity:2});
+  const addKnot=(radius,tube,tubular,radial,material,scale,rotation)=>{
+   const mesh=new THREE.Mesh(new THREE.TorusKnotGeometry(radius,tube,tubular,radial,2,3),material);
+   mesh.scale.setScalar(scale);mesh.rotation.set(...rotation);group.add(mesh);return mesh;
+  };
+  if(index===0){
+   addKnot(1.08,.19,240,24,chrome,1,[.25,.1,.2]);
+   addKnot(.88,.12,220,20,copper,1.12,[1.1,.45,-.6]);
+   const loop=new THREE.Mesh(new THREE.TorusGeometry(1.55,.035,16,180),chrome);loop.rotation.set(1.1,.4,.7);group.add(loop);
+  }else if(index===1){
+   const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.72,3),glass);group.add(core);
+   const nodeMat=new THREE.MeshPhysicalMaterial({color:0xbaffef,emissive:0x35c9ad,emissiveIntensity:1.35,metalness:.3,roughness:.16});
+   const points=[];
+   const n=18;
+   for(let i=0;i<n;i++){
+    const y=1-2*(i+.5)/n,rad=Math.sqrt(1-y*y),a=i*Math.PI*(3-Math.sqrt(5));
+    const p=new THREE.Vector3(Math.cos(a)*rad*1.75,y*1.75,Math.sin(a)*rad*1.75);points.push(p);
+    const node=new THREE.Mesh(new THREE.SphereGeometry(i%4===0?.105:.065,24,18),nodeMat);node.position.copy(p);group.add(node);
+    const curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(0,0,0),p.clone().multiplyScalar(.55).add(new THREE.Vector3(0,.22*Math.sin(i),0)),p);
+    const link=new THREE.Mesh(new THREE.TubeGeometry(curve,32,.012,8,false),i%3===0?copper:glass);group.add(link);
+   }
+   for(let i=0;i<n;i+=3){
+    const curve=new THREE.CatmullRomCurve3([points[i],points[(i+5)%n],points[(i+11)%n]]);
+    group.add(new THREE.Mesh(new THREE.TubeGeometry(curve,48,.009,6,false),glass));
+   }
+   const halo=new THREE.Mesh(new THREE.TorusGeometry(2.05,.018,12,180),glass);halo.rotation.set(.9,.3,.2);group.add(halo);
+  }else{
+   const spiral=new THREE.CatmullRomCurve3(Array.from({length:180},(_,i)=>{
+    const t=i/179*Math.PI*4.5,r=.48+.22*Math.sin(t*.42);
+    return new THREE.Vector3(Math.cos(t)*r, (i/179-.5)*3.3,Math.sin(t)*r);
+   }));
+   group.add(new THREE.Mesh(new THREE.TubeGeometry(spiral,520,.17,20,false),chrome));
+   const halo=new THREE.Mesh(new THREE.TorusKnotGeometry(1.22,.105,260,24,3,5),copper);halo.rotation.set(.7,.2,.35);group.add(halo);
+   const orbit=new THREE.Mesh(new THREE.TorusGeometry(1.85,.025,12,180),glass);orbit.rotation.set(1.2,.3,.2);group.add(orbit);
+  }
+  const dustCount=compact?90:160,positions=new Float32Array(dustCount*3);
+  for(let i=0;i<dustCount;i++){const r=2.2+Math.random()*2.1,a=Math.random()*Math.PI*2;positions[i*3]=Math.cos(a)*r;positions[i*3+1]=(Math.random()-.5)*4;positions[i*3+2]=Math.sin(a)*r;}
+  const dustGeo=new THREE.BufferGeometry();dustGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+  const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:index===1?0x8cebd9:0xffb08e,size:.018,transparent:true,opacity:.42,depthWrite:false}));scene.add(dust);
+  const resize=()=>{const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
+  resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas);resize();
+  const draw=()=>{raf=requestAnimationFrame(draw);if(!active)return;const t=clock.getElapsedTime();group.rotation.y=t*(index===1?-.105:.13);group.rotation.x=Math.sin(t*.34)*.09;group.rotation.z=Math.cos(t*.22)*.045;group.position.y=Math.sin(t*.62)*.08;dust.rotation.y=-t*.018;renderer.render(scene,camera)};
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)draw();else renderer.render(scene,camera);
+  visibility=new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active&&!matchMedia('(prefers-reduced-motion: reduce)').matches){cancelAnimationFrame(raf);draw()}else cancelAnimationFrame(raf)});
+  visibility.observe(canvas);
+  return ()=>{cancelAnimationFrame(raf);resizeObserver.disconnect();visibility.disconnect();renderer.dispose();scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.dispose())}})};
+ }catch(error){console.warn('Project sculpture could not initialize',error);return null}
+}
+const sculptureCleanups=[...document.querySelectorAll('.project-canvas')].map((canvas,i)=>createProjectSculpture(canvas,i)).filter(Boolean);
+
 const cleanups=[];const mainCanvas=document.querySelector('#world');const storyCanvas=document.querySelector('#orbit-art');const a=makeScene(mainCanvas,'hero');const b=makeScene(storyCanvas,'story');if(a)cleanups.push(a);if(b)cleanups.push(b);
 if(!reduce&&window.gsap&&window.ScrollTrigger&&b){
 const gsap=window.gsap;gsap.registerPlugin(window.ScrollTrigger);
